@@ -1,41 +1,59 @@
-/* General styles */
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f8f8f8;
+    background: #ece5dd;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Chat container */
 .chat-container {
     background: #fff;
     width: 400px;
     max-width: 90%;
     height: 600px;
     max-height: 90vh;
-    border-radius: 20px;
+    border-radius: 15px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Header */
 .chat-header {
-    background-color: #000000;
-    color: #fff;
+    background-size: 800% 800%;
+    animation: shinyBG 7s ease infinite;
+    color: #000000;
     text-align: center;
     padding: 15px;
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: 1px;
+    font-size: 26px;
+    font-weight: bold;
+    animation: shinyBG 6s ease infinite;
+    background: linear-gradient(270deg, #13547a, #80d0c7, #13547a, #80d0c7);
+    border-bottom: 2px solid #00838f;
 }
 
-/* Messages */
+@keyframes shinyBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.chat-header {
+    animation: shinyBG 6s ease infinite;
+    background-size: 400% 400%;
+}
+
+
 .chat-messages {
     flex: 1;
     padding: 15px;
@@ -44,111 +62,61 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
-.chat-messages::-webkit-scrollbar {
-    width: 6px;
-}
-
-.chat-messages::-webkit-scrollbar-track {
-    background: #000000;
-    border-radius: 3px;
-}
-
-.chat-messages::-webkit-scrollbar-thumb {
-    background: #000000;
-    border-radius: 3px;
-}
-
-/* Message bubbles */
 .message {
     padding: 10px 15px;
-    border-radius: 20px;
-    max-width: 70%;
-    font-size: 16px;
+    border-radius: 15px;
+    max-width: 75%;
     word-wrap: break-word;
-    box-shadow: 0 3px 8px rgba(255, 255, 255, 0.1);
-    transition: all 0.2s ease;
-    background-color: #000000;
-    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.4;
 }
 
-/* Sender message (you) */
 .message.sender {
-    background-color: #000000;
-    color: #000000;
     align-self: flex-end;
+    background: #2f2f2f;
+    color: #ffffff;
     border-bottom-right-radius: 0;
 }
 
-/* Receiver message (others) */
 .message.receiver {
-    background-color: #000000;
-    color: #4b0082;
     align-self: flex-start;
+    background: #fff;
     border-bottom-left-radius: 0;
+    border: 1px solid #ddd;
 }
 
-/* Input form */
 .chat-form {
     display: flex;
-    border-top: 1px solid #000000;
-    padding: 10px 15px;
-    background: #000000;
+    border-top: 1px solid #ddd;
+    padding: 10px;
+    background: #f0f0f0;
 }
 
 .chat-form input {
     flex: 1;
     padding: 10px 15px;
-    border-radius: 10px;
+    border-radius: 20px;
     border: 1px solid #ccc;
     outline: none;
     font-size: 1rem;
-    transition: all 0.3s ease;
-}
-
-.chat-form input:focus {
-    border-color: #ffffff;
-    box-shadow: 0 0 8px rgba(123, 47, 247, 0.3);
 }
 
 .chat-form button {
     margin-left: 10px;
-    background-color: #ffffff;
     color: #000000;
     border: none;
-    padding: 0 25px;
+    padding: 0 20px;
     border-radius: 20px;
     cursor: pointer;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    font-weight: bold;
+    animation: shinyBG 6s ease infinite;
+    background: linear-gradient(270deg, #13547a, #80d0c7, #80d0c7);
+    border-bottom: 2px solid #00838f;
 }
 
 .chat-form button:hover {
-    background-color: #5c1abf;
-    box-shadow: 0 4px 12px rgba(123, 47, 247, 0.3);
-}
-
-/* Responsive Media Queries */
-@media screen and (max-width: 500px) {
-    .chat-container {
-        width: 100%;
-        height: 100%;
-        border-radius: 0;
-    }
-
-    .chat-form input {
-        font-size: 0.9rem;
-    }
-
-    .chat-form button {
-        padding: 0 15px;
-        font-size: 0.9rem;
-    }
-
-    .chat-header {
-        font-size: 1.1rem;
-    }
+    background: #000000;
 }

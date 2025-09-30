@@ -4,16 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Live Chat</title>
+    <title>Live chat</title>
     <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
     <div class="chat-container">
-        <div class="chat-header">
-            Live Chat
-        </div>
-
+        <div class="chat-header">Live Chat</div>
         <ul id="messages" class="chat-messages"></ul>
         <form id="form" class="chat-form">
             <input id="input" type="text" placeholder="Type a message..." autocomplete="off">
@@ -24,22 +21,29 @@
     <script src="/socket.io/socket.io.js"></script>
     <script>
         const socket = io();
-        const messages = document.getElementById('messages');
-        const input = document.getElementById('input');
-        const form = document.getElementById('form');
+        const messages = document.getElementById("messages");
+        const input = document.getElementById("input");
+        const form = document.getElementById("form");
 
-        form.addEventListener('submit', (e) => {
+        form.addEventListener("submit", (e) => {
             e.preventDefault();
             if (input.value) {
-                socket.emit('chat message', input.value);
-                input.value = '';
+                socket.emit("chat message", input.value);
+                input.value = "";
             }
         });
 
-        socket.on('chat message', msg => {
-            const li = document.createElement('li');
-            li.textContent = msg;
+        socket.on("chat message", (data) => {
+            const li = document.createElement("li");
+            li.textContent = data.msg;
             li.classList.add("message");
+
+            if (data.id === socket.id) {
+                li.classList.add("sender");  
+            } else {
+                li.classList.add("receiver"); 
+            }
+
             messages.appendChild(li);
             messages.scrollTop = messages.scrollHeight;
         });
